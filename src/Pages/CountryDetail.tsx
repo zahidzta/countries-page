@@ -16,7 +16,7 @@ export default function CountryDetail() {
         const fetchSingleCountry = async () => {
             try {
                 setLoading(true)
-                const response = await fetch('/data.json')
+                const response = await fetch(`${import.meta.env.BASE_URL}data.json`)
                 const fetchedData = await response.json()
                 setAllCountries(fetchedData)
                 await new Promise((resolve) => setTimeout(resolve, 600))

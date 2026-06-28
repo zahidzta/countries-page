@@ -11,7 +11,7 @@ export function useCountries() {
             try {
                 setLoading(true)
                 await new Promise((resolve) => setTimeout(resolve, 800))
-                const response = await fetch('/data.json')
+                const response = await fetch(`${import.meta.env.BASE_URL}data.json`)
                 const data = await response.json()
 
                 setCountries(data)

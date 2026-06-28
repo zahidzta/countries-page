@@ -8,12 +8,12 @@ import type { RegionFilter } from "../types";
 export default function IndexPage() {
   const { countries, error, loading } = useCountries()
 
-  if (error) {
-    return <p>{error}</p>
-  }
-
   const [filter, setFilter] = useState<RegionFilter>("Americas")
   const [searchCountry, setSearchCountry] = useState("")
+
+  if (error) {
+    return <p className="dark:text-white">{error}</p>
+  }
 
   const filteredCountries = countries
     ? countries.filter((c) => {
