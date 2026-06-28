@@ -23,6 +23,7 @@ export type Country = {
     currencies?: Currency[];
     languages: Language[];
     borders?: string[];
+    alpha3Code: string
     flags: {
         svg: string;
         png: string;

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import data from '../data/data.json'
 import type { Country } from "../types";
 
 export function useCountries() {
@@ -12,6 +11,8 @@ export function useCountries() {
             try {
                 setLoading(true)
                 await new Promise((resolve) => setTimeout(resolve, 800))
+                const response = await fetch('/data.json')
+                const data = await response.json()
 
                 setCountries(data)
                 setError(null)

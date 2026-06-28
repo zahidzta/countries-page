@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useParams, useNavigate } from "react-router-dom"
 import type { Country } from "../types"
-import data from '../data/data.json'
 import { IoMdArrowRoundBack } from "react-icons/io";
 import { AiFillHome } from "react-icons/ai";
 
@@ -10,17 +9,27 @@ export default function CountryDetail() {
 
     const { countryName } = useParams()
     const [country, setCountry] = useState<Country | null>(null)
+    const [allCountries, setAllCountries] = useState<Country[]>([])
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
         const fetchSingleCountry = async () => {
-            setLoading(true)
-            await new Promise((resolve) => setTimeout(resolve, 600))
+            try {
+                setLoading(true)
+                const response = await fetch('/data.json')
+                const fetchedData = await response.json()
+                setAllCountries(fetchedData)
+                await new Promise((resolve) => setTimeout(resolve, 600))
 
-            const foundCountry = data.find(c => c.name === countryName)
+                const foundCountry = fetchedData.find((c: Country) => c.name === countryName)
 
-            setCountry(foundCountry ? (foundCountry as Country) : null);
-            setLoading(false)
+                setCountry(foundCountry ? foundCountry : null)
+            } catch (error) {
+                console.error("Failed to fetch country data", error)
+                setCountry(null)
+            } finally {
+                setLoading(false)
+            }
         }
         if (countryName) {
             fetchSingleCountry();
@@ -82,7 +91,7 @@ export default function CountryDetail() {
                             ) : (
                                 <div className="flex flex-wrap gap-3">
                                     {country.borders.map(borderCode => {
-                                        const borderCountry = data.find(c => c.alpha3Code === borderCode);
+                                        const borderCountry = allCountries.find(c => c.alpha3Code === borderCode);
                                         if (!borderCountry) return null;
                                         return (
                                             <Link
