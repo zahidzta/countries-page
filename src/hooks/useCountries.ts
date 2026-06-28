@@ -1,0 +1,28 @@
+import { useEffect, useState } from "react";
+import data from '../data/data.json'
+import type { Country } from "../types";
+
+export function useCountries() {
+    const [countries, setCountries] = useState<Country[] | null>(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
+
+    useEffect(() => {
+        const fetchMockData = async () => {
+            try {
+                setLoading(true)
+                await new Promise((resolve) => setTimeout(resolve, 800))
+
+                setCountries(data)
+                setError(null)
+            } catch (err) {
+                setError("Failed to load countries data.")
+            } finally {
+                setLoading(false)
+            }
+        }
+        fetchMockData()
+    }, [])
+
+    return { countries, loading, error }
+}
